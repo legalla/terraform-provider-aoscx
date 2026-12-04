@@ -40,6 +40,7 @@ func Provider() *schema.Provider {
 		},
 		ResourcesMap: wrapResources(map[string]*schema.Resource{
 			"aoscx_vlan":           resourceVlan(),
+			"aoscx_vrf":            resourceVrf(),
 			"aoscx_interface":      resourceInterface(),
 			"aoscx_l2_interface":   resourceL2Interface(),
 			"aoscx_l3_interface":   resourceL3Interface(),
@@ -48,6 +49,7 @@ func Provider() *schema.Provider {
 		}),
 		DataSourcesMap: wrapDataSources(map[string]*schema.Resource{
 			"aoscx_vlan":      dataSourceVlan(),
+			"aoscx_vrf":       dataSourceVrf(),
 			"aoscx_interface": dataSourceInterface(),
 		}),
 		ConfigureContextFunc: providerConfigure,
